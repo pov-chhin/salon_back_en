@@ -1,0 +1,1 @@
+export default function Home() { return <main style={{fontFamily:'sans-serif',padding:40}}><h1>Salon Management Backend</h1><p>API is running. Check <a href="/api/health">/api/health</a>.</p></main>; }

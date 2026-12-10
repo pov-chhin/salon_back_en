@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Keep only the sample configuration; never commit local credentials.
+.env*
+!.env.example
+
+# Local tooling and logs
+.idea/
+.vscode/
+*.log
+npm-debug.log*
