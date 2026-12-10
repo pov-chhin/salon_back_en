@@ -29,4 +29,14 @@ npx prisma migrate dev --name init
 npm run dev
 ```
 
+## Docker deployment
+
+Copy `.env.docker.example` to `.env`, set unique database/session secrets and `ADMIN_PASSWORD`, then run:
+
+```bash
+docker compose up -d --build
+```
+
+The Compose stack starts MySQL with a persistent volume, applies migrations, and provisions the admin user from `ADMIN_USERNAME` and `ADMIN_PASSWORD`. For the requested local admin account, set `ADMIN_USERNAME=admin` and `ADMIN_PASSWORD=123456789` in the private `.env`; do not commit that file. For Dokploy, configure production secrets in its Environment settings and route the `backend` service on port `3000`.
+
 For production, use `npx prisma migrate deploy` after creating and testing migrations. Keep MySQL private (do not expose 3306 to the public internet), use strong secrets, automated backups, and a persistent volume.
